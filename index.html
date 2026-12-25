@@ -14,7 +14,7 @@
         .card { background: #000; padding: 25px; border-radius: 20px; border: 2px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); margin-bottom: 20px; }
         h2 { color: #ffd700; text-align: center; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
         h3 { font-size: 14px; color: #ffd700; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-        .input-group { margin-bottom: 15px; position: relative; }
+        .input-group { margin-bottom: 15px; }
         label { display: block; font-size: 11px; color: #aaa; margin-bottom: 5px; font-weight: bold; text-transform: uppercase; }
         input, select { width: 100%; background: #111; border: 1px solid #333; padding: 12px; border-radius: 10px; color: white; outline: none; box-sizing: border-box; font-size: 15px; transition: 0.3s; }
         select { cursor: pointer; appearance: auto; -webkit-appearance: menulist; background-image: none; min-height: 48px; color-scheme: dark; }
@@ -22,116 +22,53 @@
         .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
         .grid input { text-align: center; font-weight: bold; font-size: 18px; }
         .btn-post { width: 100%; background: #39ff14; color: #000; border: none; padding: 15px; border-radius: 12px; font-weight: 800; cursor: pointer; text-transform: uppercase; margin-top: 10px; font-size: 14px; }
-        .btn-logout { background: #222; color: #ffd700; border: 1px solid #ffd700; padding: 8px 14px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; float: right; margin-top: -5px; }
         .preview-box { background: #111; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: center; border: 1px dashed #ffd700; display: none; }
         .preview-nums { font-size: 24px; font-weight: 900; color: #39ff14; letter-spacing: 5px; margin-top: 10px; }
-        .error-msg { color: #ff4d4d; font-size: 12px; text-align: center; margin-top: 10px; display: none; font-weight: 600; }
-        .toggle-pass { position: absolute; right: 12px; top: 34px; color: #aaa; cursor: pointer; font-size: 14px; }
-        #adminPanel { display: none; }
-        #loginSection { margin-top: 40px; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- LOGIN SECTION -->
-    <div id="loginSection" class="card">
-        <h2><i class="fas fa-lock"></i> ADMIN LOGIN</h2>
+    <div class="card">
+        <h2>LUCKY 777 ADMIN</h2>
+        
+        <h3><i class="fas fa-plus-circle"></i> Result Update</h3>
         <div class="input-group">
-            <label>Password</label>
-            <input type="password" id="login_pass" placeholder="Enter Password">
-            <i class="fas fa-eye toggle-pass" id="toggleEye" onclick="togglePassword()"></i>
+            <label>Tarik (Date)</label>
+            <input type="date" id="res_date">
         </div>
-        <button class="btn-post" onclick="handleLogin()">Login to Panel 🔓</button>
-        <p id="loginError" class="error-msg">Invalid Password!</p>
+        <div class="input-group">
+            <label>Match Time (Select Carefully)</label>
+            <select id="res_time_select"></select>
+        </div>
+        <div class="input-group">
+            <label>Numbers (A B C D)</label>
+            <div class="grid">
+                <input type="number" id="s_a" placeholder="A" oninput="limit(this)">
+                <input type="number" id="s_b" placeholder="B" oninput="limit(this)">
+                <input type="number" id="s_c" placeholder="C" oninput="limit(this)">
+                <input type="number" id="s_d" placeholder="D" oninput="limit(this)">
+            </div>
+        </div>
+        <button class="btn-post" id="postBtn" onclick="postResult()">Update Result ✅</button>
     </div>
 
-    <!-- MAIN ADMIN PANEL -->
-    <div id="adminPanel">
-        <div class="card">
-            <button class="btn-logout" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
-            <h2 style="clear: both; padding-top: 10px;">LUCKY 777 ADMIN</h2>
-            
-            <h3><i class="fas fa-plus-circle"></i> Result Update</h3>
-            <div class="input-group">
-                <label>Tarik (Date)</label>
-                <input type="date" id="res_date">
-            </div>
-            <div class="input-group">
-                <label>Match Time (Select Carefully)</label>
-                <select id="res_time_select"></select>
-            </div>
-            <div class="input-group">
-                <label>Numbers (A B C D)</label>
-                <div class="grid">
-                    <input type="number" id="s_a" placeholder="A" oninput="limit(this)">
-                    <input type="number" id="s_b" placeholder="B" oninput="limit(this)">
-                    <input type="number" id="s_c" placeholder="C" oninput="limit(this)">
-                    <input type="number" id="s_d" placeholder="D" oninput="limit(this)">
-                </div>
-            </div>
-            <button class="btn-post" id="postBtn" onclick="postResult()">Update Result ✅</button>
-        </div>
+    <div class="card" style="border-color: #39ff14;">
+        <h3><i class="fas fa-search"></i> Check/Delete Data</h3>
+        <input type="date" id="check_date" style="margin-bottom:10px;">
+        <label>Select Time to Check</label>
+        <select id="check_time_select" style="margin-bottom:10px;"></select>
+        <button class="btn-post" id="checkBtn" style="background:#ffd700;" onclick="checkData()">Check Data 🔍</button>
+        <button class="btn-post" id="delBtn" style="background:#ff3131; color:#fff; display:none; margin-top:10px;" onclick="deleteData()">Delete This Result 🗑️</button>
 
-        <div class="card" style="border-color: #39ff14;">
-            <h3><i class="fas fa-search"></i> Check/Delete Data</h3>
-            <input type="date" id="check_date" style="margin-bottom:10px;">
-            <label>Select Time to Check</label>
-            <select id="check_time_select" style="margin-bottom:10px;"></select>
-            <button class="btn-post" id="checkBtn" style="background:#ffd700;" onclick="checkData()">Check Data 🔍</button>
-            <button class="btn-post" id="delBtn" style="background:#ff3131; color:#fff; display:none; margin-top:10px;" onclick="deleteData()">Delete This Result 🗑️</button>
-
-            <div id="previewBox" class="preview-box">
-                <p id="previewTitle" style="font-size: 10px; margin: 0; color: #aaa;"></p>
-                <div id="previewNums" class="preview-nums">-- -- -- --</div>
-            </div>
+        <div id="previewBox" class="preview-box">
+            <p id="previewTitle" style="font-size: 10px; margin: 0; color: #aaa;"></p>
+            <div id="previewNums" class="preview-nums">-- -- -- --</div>
         </div>
     </div>
 </div>
 
 <script>
-    // Updated Password
-    const ADMIN_PASS = "1234";
-
-    function togglePassword() {
-        const passInput = document.getElementById("login_pass");
-        const eyeIcon = document.getElementById("toggleEye");
-        if (passInput.type === "password") {
-            passInput.type = "text";
-            eyeIcon.classList.remove("fa-eye");
-            eyeIcon.classList.add("fa-eye-slash");
-        } else {
-            passInput.type = "password";
-            eyeIcon.classList.remove("fa-eye-slash");
-            eyeIcon.classList.add("fa-eye");
-        }
-    }
-
-    function handleLogin() {
-        const enteredPass = document.getElementById("login_pass").value.trim();
-        const errorEl = document.getElementById("loginError");
-
-        if (enteredPass === ADMIN_PASS) {
-            errorEl.style.display = "none";
-            sessionStorage.setItem("lucky777_auth", "true");
-            showAdminPanel();
-        } else {
-            errorEl.style.display = "block";
-        }
-    }
-
-    function handleLogout() {
-        sessionStorage.removeItem("lucky777_auth");
-        document.getElementById("login_pass").value = "";
-        document.getElementById("adminPanel").style.display = "none";
-        document.getElementById("loginSection").style.display = "block";
-    }
-
-    function showAdminPanel() {
-        document.getElementById("loginSection").style.display = "none";
-        document.getElementById("adminPanel").style.display = "block";
-    }
-
     const firebaseConfig = {
         apiKey: "AIzaSyC7npaib3bcOy5rHCAduQnizEQ2BIe53no",
         authDomain: "lucky-777-official.firebaseapp.com",
@@ -239,10 +176,6 @@
         document.getElementById("res_date").value = today;
         document.getElementById("check_date").value = today;
         populateTimeDropdowns();
-
-        if (sessionStorage.getItem("lucky777_auth") === "true") {
-            showAdminPanel();
-        }
     });
 </script>
 </body>
