@@ -38,16 +38,12 @@
     <div id="loginSection" class="card">
         <h2><i class="fas fa-lock"></i> ADMIN LOGIN</h2>
         <div class="input-group">
-            <label>Admin ID</label>
-            <input type="text" id="login_id" placeholder="Enter Admin ID" autocomplete="off">
-        </div>
-        <div class="input-group">
             <label>Password</label>
             <input type="password" id="login_pass" placeholder="Enter Password">
             <i class="fas fa-eye toggle-pass" id="toggleEye" onclick="togglePassword()"></i>
         </div>
         <button class="btn-post" onclick="handleLogin()">Login to Panel 🔓</button>
-        <p id="loginError" class="error-msg">Invalid ID or Password!</p>
+        <p id="loginError" class="error-msg">Invalid Password!</p>
     </div>
 
     <!-- MAIN ADMIN PANEL -->
@@ -94,9 +90,8 @@
 </div>
 
 <script>
-    // Generated Credentials (Replace with Firebase Auth later for full security)
-    const ADMIN_ID = "lucky777.admin";
-    const ADMIN_PASS = "L7#Admin@2026!";
+    // Updated Password
+    const ADMIN_PASS = "madhab chandra sahoo";
 
     function togglePassword() {
         const passInput = document.getElementById("login_pass");
@@ -113,11 +108,10 @@
     }
 
     function handleLogin() {
-        const enteredId = document.getElementById("login_id").value.trim();
-        const enteredPass = document.getElementById("login_pass").value;
+        const enteredPass = document.getElementById("login_pass").value.trim();
         const errorEl = document.getElementById("loginError");
 
-        if (enteredId === ADMIN_ID && enteredPass === ADMIN_PASS) {
+        if (enteredPass === ADMIN_PASS) {
             errorEl.style.display = "none";
             sessionStorage.setItem("lucky777_auth", "true");
             showAdminPanel();
